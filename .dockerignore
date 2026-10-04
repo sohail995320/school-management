@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.*
+.data
+.qa
+backups
+.git
+playwright-report
+test-results
+upload
