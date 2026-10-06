@@ -1,7 +1,7 @@
 import Fastify, { type FastifyRequest } from 'fastify';
 import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
-const staticFiles = process.env.VERCEL ? null : (await import('@fastify/static')).default;
+const staticFiles = (await import('@fastify/static')).default;
 import rateLimit from '@fastify/rate-limit';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
