@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { PGlite } from '@electric-sql/pglite';
+
 import pg from 'pg';
 import { readFile, readdir, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -67,6 +67,7 @@ export async function connectDatabase(
     throw new Error('Production requires DATABASE_URL pointing to PostgreSQL.');
   const dir = options.memory ? undefined : resolve(process.env.LOCAL_DB_DIR || '.data/school');
   if (dir) await mkdir(dir, { recursive: true });
+  const { PGlite } = await import('@electric-sql/pglite');
   const lite = new PGlite(dir);
   const wrap = (client: any): DB => ({
     query: async <T = Row>(sql: string, params: unknown[] = []) =>
@@ -125,3 +126,4 @@ export function splitSql(sql: string) {
   if (last) out.push(last);
   return out;
 }
+
