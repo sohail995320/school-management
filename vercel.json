@@ -12,16 +12,9 @@
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
+      "source": "/(.*)",
       "destination": {
         "service": "api"
-      }
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": {
-        "service": "web",
-        "path": "/"
       }
     }
   ]
