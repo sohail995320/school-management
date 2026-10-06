@@ -1,7 +1,7 @@
 import Fastify, { type FastifyRequest } from 'fastify';
 import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
-import staticFiles from '@fastify/static';
+const staticFiles = process.env.VERCEL ? null : (await import('@fastify/static')).default;
 import rateLimit from '@fastify/rate-limit';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -250,7 +250,7 @@ export async function buildApp(db: DB, options: { testing?: boolean } = {}) {
   registerLearning(app, ctx);
   registerFinance(app, ctx);
   registerViews(app, ctx);
-  if (existsSync(resolve('dist/index.html'))) {
+  if (staticFiles && existsSync(resolve('dist/index.html'))) {
     await app.register(staticFiles, {
       root: resolve('dist'),
       prefix: '/',
@@ -264,3 +264,4 @@ export async function buildApp(db: DB, options: { testing?: boolean } = {}) {
   }
   return app;
 }
+
