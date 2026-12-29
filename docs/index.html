@@ -1,9 +1,20 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scholar School Management — Live Demo</title><meta name="description" content="Interactive demo of the Scholar School Management system: students, teachers, attendance and fees. Demo data only.">
+<title>Scholar School Management — Live Demo by Sohail Khan</title>
+<meta name="description" content="Interactive demo of Scholar School Management by Sohail Khan: students, teachers, attendance and fees dashboard. Practice project with fictional demo data only — no real school data.">
+<link rel="canonical" href="https://sohail995320.github.io/school-management/">
+<meta name="robots" content="index,follow"><meta name="author" content="Sohail Khan">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Scholar School Management">
+<meta property="og:title" content="Scholar School Management — Live Demo">
+<meta property="og:description" content="Students, teachers, attendance and fees dashboard demo by Sohail Khan. Fictional demo data only.">
+<meta property="og:url" content="https://sohail995320.github.io/school-management/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Scholar School Management — Live Demo">
+<meta name="twitter:description" content="School management dashboard demo (students, attendance, fees) by Sohail Khan. Demo data only.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Scholar School Management","url":"https://sohail995320.github.io/school-management/","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","description":"Practice-project demo of a school management system with fictional demo data.","author":{"@type":"Person","name":"Sohail Khan","url":"https://sohail995320.github.io/My-portfolio/"}}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#071426;color:#e8f1fa}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px;background:#0a1e38;border-bottom:1px solid #1c3a5f;position:sticky;top:0;z-index:5}
-.logo{font-size:22px;font-weight:900}.logo span{color:#38bdf8}
+.logo{font-size:22px;font-weight:900;margin:0}.logo span{color:#38bdf8}
 .badge{background:#713f12;border:1px solid #f59e0b;color:#fde68a;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800}
 .wrap{max-width:1120px;margin:auto;padding:22px 16px 60px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
@@ -21,12 +32,12 @@ form{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}input,select{padding
 .bar{height:12px;background:#12325a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#34d399)}
 footer{color:#7d9cbc;font-size:13.5px;line-height:1.7;margin-top:26px}footer a{color:#38bdf8}
 </style></head><body>
-<header><div class="logo">🎓 Scholar <span>School Management</span></div><span class="badge">DEMO — sample data, saved in your browser</span></header>
+<header><h1 class="logo">🎓 Scholar <span>School Management</span></h1><span class="badge">DEMO — sample data, saved in your browser</span></header>
 <div class="wrap">
 <div class="stats" id="stats"></div>
 <nav id="nav"></nav>
 <div class="card" id="view"></div>
-<footer>This is a front-end demo of the full Scholar School Management system (React + Fastify + PostgreSQL: admissions, attendance, exams, report cards, fees, role-based access for Principal / Teacher / Student). All names and figures here are fictional demo data stored only in your browser (localStorage). <a href="https://github.com/sohail995320/school-management">Full source code on GitHub</a></footer>
+<footer>This is a front-end demo of the full Scholar School Management system (React + Fastify + PostgreSQL: admissions, attendance, exams, report cards, fees, role-based access for Principal / Teacher / Student). All names and figures here are fictional demo data stored only in your browser (localStorage). <a href="https://github.com/sohail995320/school-management">Full source code on GitHub</a> · Built by <a href="https://sohail995320.github.io/My-portfolio/">Sohail Khan — see portfolio &amp; other projects</a> · <a href="https://sohail995320.github.io/healthpredict-ai/">HealthPredict AI demo</a></footer>
 </div><script>
 const seed={students:[["Ayesha Khan","Grade 8-A",92,"Paid"],["Bilal Ahmed","Grade 8-A",88,"Paid"],["Fatima Noor","Grade 7-B",95,"Pending"],["Usman Tariq","Grade 9-A",81,"Paid"],["Maryam Iqbal","Grade 7-B",90,"Partial"],["Hassan Raza","Grade 10-A",76,"Pending"],["Zainab Ali","Grade 9-A",97,"Paid"],["Omar Farooq","Grade 8-B",84,"Paid"]],
 teachers:[["Ms. Shazia Bibi","Mathematics","Grade 8-A"],["Mr. Imran Shah","Science","Grade 9-A"],["Ms. Nadia Aslam","English","Grade 7-B"],["Mr. Tariq Aziz","Computer Science","Grade 10-A"],["Ms. Hira Sultan","Urdu","Grade 8-B"]],
